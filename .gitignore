@@ -1,0 +1,6 @@
+/node_modules
+/.next/
+/out/
+.env*.local
+public/datos/Pertinencia_oficial - copia.xlsx
+datos/Pertinencia_oficial - copia.xlsx
