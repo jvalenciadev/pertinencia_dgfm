@@ -288,6 +288,13 @@ body {
   color: #fde68a !important;
 }
 
+.dark .text-orange-950,
+.dark .text-orange-900,
+.dark .text-orange-800,
+.dark .text-orange-700 {
+  color: #fed7aa !important;
+}
+
 .dark .text-purple-950,
 .dark .text-purple-900,
 .dark .text-purple-800,
@@ -482,4 +489,49 @@ body {
 .dark .leaflet-bar a:hover {
   background-color: #1e293b !important;
   color: #ffffff !important;
+}
+
+/* Popups de Cartografía adaptables a Modo Claro y Modo Oscuro */
+.sep-popup-card {
+  color: #1c1917;
+}
+.sep-popup-title {
+  color: #1c1917;
+}
+.sep-popup-sub {
+  color: #57534e;
+}
+.sep-popup-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+}
+.sep-popup-box-gold {
+  background: #faf5e8;
+  border: 1px solid #c9a751;
+  color: #1c1917;
+}
+.sep-popup-divider {
+  border-top: 1px solid #e2e8f0;
+}
+
+.dark .sep-popup-card,
+.dark .sep-popup-title {
+  color: #f5f5f4 !important;
+}
+.dark .sep-popup-sub {
+  color: #a8a29e !important;
+}
+.dark .sep-popup-box {
+  background: #1c1917 !important;
+  border-color: #44403c !important;
+  color: #e7e5e4 !important;
+}
+.dark .sep-popup-box-gold {
+  background: rgba(201, 167, 81, 0.14) !important;
+  border-color: rgba(201, 167, 81, 0.45) !important;
+  color: #f5f5f4 !important;
+}
+.dark .sep-popup-divider {
+  border-top-color: #44403c !important;
 }

@@ -18,6 +18,7 @@ import {
   MapPin,
   ArrowUpDown,
 } from 'lucide-react';
+import PertinenciaCriteriosTable from '@/components/dashboard/PertinenciaCriteriosInfo';
 
 interface MainCubeRow {
   d: string; // departamento
@@ -456,7 +457,7 @@ export default function ReportesEstadisticosView() {
         <div>
           <div className="flex items-center gap-2">
             <span className="px-2.5 py-0.5 rounded-md text-[10px] font-medium uppercase tracking-wider bg-[#c9a751] text-stone-950">
-              Base Oficial
+              Preliminar
             </span>
             <h1 className="text-base sm:text-lg font-semibold text-stone-900 dark:text-white">
               Tablas Estadísticas de Pertinencia Docente
@@ -827,6 +828,21 @@ export default function ReportesEstadisticosView() {
             )}
           </table>
         </div>
+      </div>
+
+      {/* Tabla Normativa de Criterios de Pertinencia */}
+      <div className="bg-white dark:bg-stone-900 border border-[#c9a751]/45 rounded-2xl p-4 shadow-2xs space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-xs font-semibold uppercase tracking-wide text-stone-900 dark:text-[#c9a751]">
+              Criterios de Clasificación de Pertinencia (Códigos 1 al 4)
+            </h2>
+            <p className="text-[11px] text-stone-500 dark:text-stone-400">
+              Significado de Alta (PA), % PA, Media (F), Baja (DE) y Sin Pertinencia (DOP)
+            </p>
+          </div>
+        </div>
+        <PertinenciaCriteriosTable compact />
       </div>
     </div>
   );

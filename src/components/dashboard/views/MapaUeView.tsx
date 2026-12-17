@@ -36,6 +36,7 @@ import {
   Maximize2,
   Minimize2
 } from 'lucide-react';
+import PertinenciaCriteriosTable from '@/components/dashboard/PertinenciaCriteriosInfo';
 
 interface MunicipioSummary {
   c_ut: string;
@@ -771,31 +772,31 @@ export default function MapaUeView() {
             });
 
             lyr.bindPopup(`
-              <div style="font-family: inherit; font-size: 12px; min-width: 245px; line-height: 1.45; color: #0f172a;">
+              <div class="sep-popup-card" style="font-family: inherit; font-size: 12px; min-width: 245px; line-height: 1.45;">
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 3px;">
-                  <span style="font-size: 10px; font-weight: 800; background: #0f2942; color: #f1d07c; padding: 2px 6px; border-radius: 4px;">MUNICIPIO</span>
-                  <span style="font-size: 10px; font-weight: 700; color: #64748b;">Cód. ${p.c_ut || '—'}</span>
+                  <span style="font-size: 10px; font-weight: 700; background: #c9a751; color: #0c0a09; padding: 2px 6px; border-radius: 4px;">MUNICIPIO</span>
+                  <span class="sep-popup-sub" style="font-size: 10px; font-weight: 600;">Cód. ${p.c_ut || '—'}</span>
                 </div>
-                <div style="font-weight: 900; font-size: 13px; color: #0f2942;">${p.municipio || 'Sin nombre'}</div>
-                <div style="font-size: 10px; color: #64748b; font-weight: 700; text-transform: uppercase;">Prov. ${p.provincia || '—'} · ${p.depto_lbl || p.depto || ''}</div>
-                <div style="margin-top: 6px; padding: 6px 8px; background: #faf5e8; border-radius: 8px; border: 1px solid #e5d4a4; font-size: 10px;">
+                <div class="sep-popup-title" style="font-weight: 700; font-size: 13px;">${p.municipio || 'Sin nombre'}</div>
+                <div class="sep-popup-sub" style="font-size: 10px; font-weight: 600; text-transform: uppercase;">Prov. ${p.provincia || '—'} · ${p.depto_lbl || p.depto || ''}</div>
+                <div class="sep-popup-box-gold" style="margin-top: 6px; padding: 6px 8px; border-radius: 8px; font-size: 10px;">
                   <div><strong>Identidad Territorial:</strong> ${p.identidad || 'Sin Registro'}</div>
                   <div><strong>Lengua Enseñanza:</strong> ${p.lengua || 'Sin Registro'}</div>
                   <div><strong>Distrito(s):</strong> ${distsHtml}</div>
                 </div>
-                <div style="margin-top: 6px; padding: 6px 8px; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0;">
+                <div class="sep-popup-box" style="margin-top: 6px; padding: 6px 8px; border-radius: 8px;">
                   <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 3px;">
                     <span><strong>${onlyThreeYears ? 'PA ≥3 Años en Cargo:' : 'PA (Pert. Acad.):'}</strong></span>
-                    <span style="font-weight: 900; color: ${pctColor};">${pctPa.toFixed(1)}%</span>
+                    <span style="font-weight: 700; color: ${pctColor};">${pctPa.toFixed(1)}%</span>
                   </div>
-                  <div style="font-size: 10px; color: #334155;">
+                  <div style="font-size: 10px;">
                     PA: <strong>${showPa.toLocaleString('es-BO')}</strong> · F: <strong>${showF.toLocaleString('es-BO')}</strong> · DE: <strong>${showDe.toLocaleString('es-BO')}</strong> · DOP: <strong>${showDop.toLocaleString('es-BO')}</strong>
                   </div>
-                  <div style="font-size: 10px; color: #475569; margin-top: 4px; display: flex; justify-content: space-between; border-top: 1px solid #e2e8f0; padding-top: 3px;">
-                    <span>Prejubilación: <strong style="color:#b45309;">${Number(p.prejub || 0).toLocaleString('es-BO')}</strong></span>
-                    <span>Jubilación: <strong style="color:#6b21a8;">${Number(p.jub || 0).toLocaleString('es-BO')}</strong></span>
+                  <div class="sep-popup-divider" style="font-size: 10px; margin-top: 4px; display: flex; justify-content: space-between; padding-top: 3px;">
+                    <span>Prejubilación: <strong style="color:#f59e0b;">${Number(p.prejub || 0).toLocaleString('es-BO')}</strong></span>
+                    <span>Jubilación: <strong style="color:#a855f7;">${Number(p.jub || 0).toLocaleString('es-BO')}</strong></span>
                   </div>
-                  <div style="font-size: 10px; color: #475569; margin-top: 2px; display: flex; justify-content: space-between;">
+                  <div style="font-size: 10px; margin-top: 2px; display: flex; justify-content: space-between;">
                     <span>${Number(p.ues || 0).toLocaleString('es-BO')} IEs · ${Number(p.doc || 0).toLocaleString('es-BO')} doc.</span>
                     <span>≥3 años: <strong>${Number(p.t3 || 0).toLocaleString('es-BO')}</strong></span>
                   </div>
@@ -1150,40 +1151,40 @@ export default function MapaUeView() {
       const marker = L.marker([u.x, u.y], { icon });
 
       const popupContent = `
-        <div style="font-family: inherit; font-size: 12px; min-width: 210px; line-height: 1.45; color: #0f172a;">
+        <div class="sep-popup-card" style="font-family: inherit; font-size: 12px; min-width: 210px; line-height: 1.45; font-weight: 400;">
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 2px;">
-            <span style="font-size: 10px; font-weight: 800; background: #e0f2fe; color: #0369a1; padding: 2px 6px; border-radius: 4px;">SIE ${u.c}</span>
-            <span style="font-size: 10px; font-weight: 700; color: #64748b;">${u.t || 'Mañana'}</span>
+            <span style="font-size: 10px; font-weight: 500; background: #c9a751; color: #0c0a09; padding: 2px 6px; border-radius: 4px;">SIE ${u.c}</span>
+            <span class="sep-popup-sub" style="font-size: 10px; font-weight: 400;">${u.t || 'Mañana'}</span>
           </div>
-          <div style="font-weight: 800; font-size: 13px; color: #0f172a; margin-top: 2px;">${u.u}</div>
-          <div style="color: #64748b; font-size: 10px; font-weight: 700; text-transform: uppercase;">${u.dt} · ${u.d}</div>
-          <div style="margin-top: 6px; padding: 6px 8px; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0;">
+          <div class="sep-popup-title" style="font-weight: 600; font-size: 13px; margin-top: 2px;">${u.u}</div>
+          <div class="sep-popup-sub" style="font-size: 10px; font-weight: 400; text-transform: uppercase;">${u.dt} · ${u.d}</div>
+          <div class="sep-popup-box" style="margin-top: 6px; padding: 6px 8px; border-radius: 8px;">
             <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 3px;">
-              <span><strong>Pertinencia Académica:</strong></span>
-              <span style="font-weight: 900; color: ${u.pct >= 75 ? '#059669' : (u.pct >= 50 || (u.a > 0 && u.nb === 0 && u.sin === 0)) ? '#2563eb' : '#d97706'};">${u.pct}%</span>
+              <span>Pertinencia Académica:</span>
+              <span style="font-weight: 600; color: ${u.pct >= 75 ? '#10b981' : (u.pct >= 50 || (u.a > 0 && u.nb === 0 && u.sin === 0)) ? '#38bdf8' : '#f59e0b'};">${u.pct}%</span>
             </div>
-            <div style="font-size: 11px; color: #475569;">Plantel: <strong>${u.tot} docentes</strong> (${u.v} PA${u.a > 0 ? `, ${u.a} F` : ''}${u.nb > 0 ? `, ${u.nb} DE` : ''}${u.sin > 0 ? `, ${u.sin} DOP` : ''})</div>
+            <div style="font-size: 11px;">Plantel: <span style="font-weight: 500;">${u.tot} docentes</span> (${u.v} PA${u.a > 0 ? `, ${u.a} F` : ''}${u.nb > 0 ? `, ${u.nb} DE` : ''}${u.sin > 0 ? `, ${u.sin} DOP` : ''})</div>
             ${(u.pj > 0 || (u.jub || 0) > 0) ? `
-              <div style="margin-top: 4px; display: flex; gap: 4px; font-size: 10px; font-weight: 800;">
+              <div style="margin-top: 4px; display: flex; gap: 4px; font-size: 10px; font-weight: 500;">
                 ${u.pj > 0 ? `<span style="background: #ffedd5; color: #9a3412; padding: 1px 5px; border-radius: 4px;">Prejub: ${u.pj}</span>` : ''}
                 ${(u.jub || 0) > 0 ? `<span style="background: #f3e8ff; color: #6b21a8; padding: 1px 5px; border-radius: 4px;">Jubilación: ${u.jub}</span>` : ''}
               </div>
             ` : ''}
             ${u.np > 0 ? `
               <div style="margin-top: 5px; padding: 5px 8px; background: #fef2f2; border: 1px solid #fecaca; border-radius: 6px; color: #991b1b; font-size: 10px;">
-                <div style="display: flex; align-items: center; justify-content: space-between; font-weight: 800;">
+                <div style="display: flex; align-items: center; justify-content: space-between; font-weight: 500;">
                   <span>ATENCIÓN REQUERIDA:</span>
                   <span>${u.np + (u.nb + u.sin - u.np > 0 ? u.nb + u.sin - u.np : 0)} fuera de especialidad</span>
                 </div>
                 <div style="display: flex; gap: 4px; margin-top: 3px; flex-wrap: wrap;">
-                  <span style="background: #fecaca; color: #7f1d1d; padding: 1px 5px; border-radius: 3px; font-weight: 700;">${u.np} activos sin prejubilados</span>
-                  ${(u.nb + u.sin - u.np) > 0 ? `<span style="background: #ffedd5; color: #9a3412; padding: 1px 5px; border-radius: 3px; font-weight: 700;">${u.nb + u.sin - u.np} prejubilado${u.nb + u.sin - u.np > 1 ? 's' : ''} no pertinente${u.nb + u.sin - u.np > 1 ? 's' : ''}</span>` : ''}
+                  <span style="background: #fecaca; color: #7f1d1d; padding: 1px 5px; border-radius: 3px; font-weight: 400;">${u.np} activos sin prejubilados</span>
+                  ${(u.nb + u.sin - u.np) > 0 ? `<span style="background: #ffedd5; color: #9a3412; padding: 1px 5px; border-radius: 3px; font-weight: 400;">${u.nb + u.sin - u.np} prejubilado${u.nb + u.sin - u.np > 1 ? 's' : ''} no pertinente${u.nb + u.sin - u.np > 1 ? 's' : ''}</span>` : ''}
                 </div>
               </div>
             ` : ''}
           </div>
           <div style="margin-top: 8px;">
-            <div style="width: 100%; padding: 6px 10px; background: #0f172a; color: #ffffff; border-radius: 7px; font-weight: 700; font-size: 11px; text-align: center; cursor: pointer;">
+            <div style="width: 100%; padding: 6px 10px; background: #c9a751; color: #0c0a09; border-radius: 7px; font-weight: 500; font-size: 11px; text-align: center; cursor: pointer;">
               Ver Ficha Institucional
             </div>
           </div>
@@ -1323,7 +1324,7 @@ export default function MapaUeView() {
             value={selectedDistrito}
             onChange={(e) => setSelectedDistrito(e.target.value)}
             disabled={selectedDepto === 'TODOS' || distritosDisponibles.length === 0}
-            className="px-2.5 py-1.5 text-xs rounded-xl border border-slate-200 bg-white text-slate-800 font-medium focus:outline-hidden focus:border-[#c9a751] disabled:opacity-40 cursor-pointer max-w-[140px] truncate"
+            className="px-2.5 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-medium focus:outline-hidden focus:border-[#c9a751] disabled:opacity-40 cursor-pointer max-w-[140px] truncate"
           >
             <option value="TODOS">Distrito ({distritosDisponibles.length})</option>
             {distritosDisponibles.map(dt => (
@@ -1410,7 +1411,7 @@ export default function MapaUeView() {
             <SlidersHorizontal className="w-3.5 h-3.5" />
             <span>Niveles</span>
             {selectedLevels.length > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-white text-stone-950 font-medium">
+              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-stone-950/15 text-stone-950 font-medium">
                 {selectedLevels.length}
               </span>
             )}
@@ -1440,7 +1441,7 @@ export default function MapaUeView() {
             <button
               type="button"
               onClick={() => handleTileChange('osm')}
-              className={`px-2 py-1 rounded-md transition-all ${tileProvider === 'osm' ? 'bg-white text-slate-900 shadow-2xs' : 'hover:text-slate-900'}`}
+              className={`px-2 py-1 rounded-md transition-all ${tileProvider === 'osm' ? 'bg-white dark:bg-stone-700 text-slate-900 dark:text-white shadow-2xs' : 'hover:text-slate-900 dark:hover:text-white'}`}
               title="OpenStreetMap Estándar"
             >
               OSM
@@ -1448,7 +1449,7 @@ export default function MapaUeView() {
             <button
               type="button"
               onClick={() => handleTileChange('carto')}
-              className={`px-2 py-1 rounded-md transition-all ${tileProvider === 'carto' ? 'bg-white text-slate-900 shadow-2xs' : 'hover:text-slate-900'}`}
+              className={`px-2 py-1 rounded-md transition-all ${tileProvider === 'carto' ? 'bg-white dark:bg-stone-700 text-slate-900 dark:text-white shadow-2xs' : 'hover:text-slate-900 dark:hover:text-white'}`}
               title="CartoDB Claro"
             >
               Claro
@@ -1456,7 +1457,7 @@ export default function MapaUeView() {
             <button
               type="button"
               onClick={() => handleTileChange('esri')}
-              className={`px-2 py-1 rounded-md transition-all ${tileProvider === 'esri' ? 'bg-white text-slate-900 shadow-2xs' : 'hover:text-slate-900'}`}
+              className={`px-2 py-1 rounded-md transition-all ${tileProvider === 'esri' ? 'bg-white dark:bg-stone-700 text-slate-900 dark:text-white shadow-2xs' : 'hover:text-slate-900 dark:hover:text-white'}`}
               title="Satélite de Alta Resolución"
             >
               Satélite
@@ -1504,7 +1505,7 @@ export default function MapaUeView() {
               <div className="sticky top-0 z-10 px-4 py-2.5 bg-[#c9a751] text-stone-950 flex items-center justify-between gap-2">
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
-                    <span className="px-1.5 py-0.5 rounded text-[9px] font-semibold uppercase bg-white text-stone-950">
+                    <span className="px-1.5 py-0.5 rounded text-[9px] font-semibold uppercase bg-stone-950 text-[#f1d07c]">
                       MUNICIPIO
                     </span>
                     <span className="text-[10px] text-stone-900 font-mono">Cód. {selectedMunicipio.c_ut}</span>
@@ -1649,7 +1650,7 @@ export default function MapaUeView() {
               <button
                 type="button"
                 onClick={() => setIsFilterPanelOpen(false)}
-                className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-700 transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-stone-800 text-slate-500 dark:text-stone-300 hover:text-slate-700 dark:hover:text-white transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1660,7 +1661,7 @@ export default function MapaUeView() {
               <button
                 type="button"
                 onClick={handleSelectAllLevels}
-                className="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition-colors cursor-pointer"
+                className="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-stone-800 hover:bg-slate-200 dark:hover:bg-stone-700 text-slate-700 dark:text-stone-200 font-medium transition-colors cursor-pointer"
               >
                 Todos
               </button>
@@ -1708,7 +1709,7 @@ export default function MapaUeView() {
             <div className="space-y-1.5">
               <div className="flex items-center gap-1.5">
                 <div className="w-1 h-3 rounded-full bg-blue-600" />
-                <span className="text-[10px] font-black uppercase text-slate-600 tracking-wider">
+                <span className="text-[10px] font-semibold uppercase text-slate-600 dark:text-stone-300 tracking-wider">
                   Pertinencia Docente
                 </span>
               </div>
@@ -1724,7 +1725,7 @@ export default function MapaUeView() {
                       title={lvl.desc}
                       className={`flex flex-col p-1.5 rounded-xl text-left border transition-all cursor-pointer ${isSelected
                         ? lvl.badgeActive
-                        : 'bg-slate-50 hover:bg-slate-100/80 border-slate-200/90 text-slate-700'
+                        : 'bg-slate-50 dark:bg-stone-800/80 hover:bg-slate-100/80 dark:hover:bg-stone-800 border-slate-200/90 dark:border-stone-700 text-slate-700 dark:text-stone-200'
                         }`}
                     >
                       <div className="flex items-center justify-between gap-1 w-full">
@@ -1735,11 +1736,11 @@ export default function MapaUeView() {
                           />
                           <RenderLevelIcon
                             name={lvl.iconName}
-                            className={`w-3 h-3 shrink-0 ${isSelected ? 'text-white' : 'text-slate-600'}`}
+                            className={`w-3 h-3 shrink-0 ${isSelected ? 'text-white' : 'text-slate-600 dark:text-stone-300'}`}
                           />
                         </div>
                         <span
-                          className={`text-[10px] font-black px-1 rounded-md ${isSelected ? 'bg-black/20 text-white' : 'bg-white text-slate-800 border border-slate-200'
+                          className={`text-[10px] font-semibold px-1 rounded-md ${isSelected ? 'bg-black/20 text-white' : 'bg-white dark:bg-stone-900 text-slate-800 dark:text-stone-100 border border-slate-200 dark:border-stone-700'
                             }`}
                         >
                           {count.toLocaleString('es-BO')}
@@ -1758,7 +1759,7 @@ export default function MapaUeView() {
             <div className="space-y-1.5 pt-1 border-t border-slate-100">
               <div className="flex items-center gap-1.5">
                 <div className="w-1 h-3 rounded-full bg-orange-600" />
-                <span className="text-[10px] font-black uppercase text-slate-600 tracking-wider">
+                <span className="text-[10px] font-semibold uppercase text-slate-600 dark:text-stone-300 tracking-wider">
                   Prejubilación (Columna Oficial PreJubilacion)
                 </span>
               </div>
@@ -1774,7 +1775,7 @@ export default function MapaUeView() {
                       title={lvl.desc}
                       className={`flex items-center justify-between p-2 rounded-xl text-left border transition-all cursor-pointer gap-1.5 ${isSelected
                         ? lvl.badgeActive
-                        : 'bg-orange-50/50 hover:bg-orange-50 border-orange-200/80 text-slate-700'
+                        : 'bg-orange-50/50 dark:bg-orange-950/40 hover:bg-orange-50 dark:hover:bg-orange-950/60 border-orange-200/80 dark:border-orange-800/60 text-slate-700 dark:text-stone-200'
                         }`}
                     >
                       <div className="flex items-center gap-1.5 min-w-0">
@@ -1806,7 +1807,7 @@ export default function MapaUeView() {
             <div className="space-y-1.5 pt-1 border-t border-slate-100">
               <div className="flex items-center gap-1.5">
                 <div className="w-1 h-3 rounded-full bg-purple-600" />
-                <span className="text-[10px] font-black uppercase text-slate-600 tracking-wider">
+                <span className="text-[10px] font-semibold uppercase text-slate-600 dark:text-stone-300 tracking-wider">
                   Jubilación (Padrón Oficial - Columna JUBILACIÓN)
                 </span>
               </div>
@@ -1822,7 +1823,7 @@ export default function MapaUeView() {
                       title={lvl.desc}
                       className={`flex items-center justify-between p-2 rounded-xl text-left border transition-all cursor-pointer gap-1.5 ${isSelected
                         ? lvl.badgeActive
-                        : 'bg-purple-50/50 hover:bg-purple-50 border-purple-200/80 text-slate-700'
+                        : 'bg-purple-50/50 dark:bg-purple-950/40 hover:bg-purple-50 dark:hover:bg-purple-950/60 border-purple-200/80 dark:border-purple-800/60 text-slate-700 dark:text-stone-200'
                         }`}
                     >
                       <div className="flex items-center gap-1.5 min-w-0">
@@ -1882,204 +1883,11 @@ export default function MapaUeView() {
           </div>
         )}
 
-        {/* ── Modal Flotante: Guía y Detalle de Colores, Números y Racimos ───────── */}
-        {isLegendOpen && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/45 backdrop-blur-[2px] animate-in fade-in duration-150"
-            onClick={() => setIsLegendOpen(false)}
-          >
-            <div
-              className="w-full max-w-[500px] max-h-[calc(100dvh-2rem)] flex flex-col overflow-hidden bg-white/98 dark:bg-stone-900/98 backdrop-blur-md rounded-2xl shadow-2xl border border-[#c9a751] animate-in zoom-in-95 fade-in duration-200"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {/* Cabecera */}
-              <div className="flex items-center justify-between px-4 py-3 bg-[#c9a751] text-stone-950 shrink-0">
-                <div className="flex items-center gap-2">
-                  <div className="p-1.5 bg-white/60 rounded-lg text-stone-950">
-                    <HelpCircle className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h3 className="text-xs font-semibold text-stone-950 uppercase tracking-wider">
-                      Guía de Colores y Números del Mapa
-                    </h3>
-                    <p className="text-[10px] text-stone-900 font-normal">
-                      Interpretación de racimos (clusters) y pines individuales de IEs
-                    </p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setIsLegendOpen(false)}
-                  className="p-1.5 rounded-lg hover:bg-black/10 text-stone-950 transition-colors cursor-pointer"
-                  aria-label="Cerrar guía de detalle"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-
-              <div className="p-4 space-y-3.5 overflow-y-auto flex-1">
-
-                {/* Bloque 1: Racimos Geográficos (Zoom Alejado) */}
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-black uppercase text-indigo-900 dark:text-indigo-300 flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-indigo-600" />
-                      1. Racimos de Instituciones Educativas (Zoom Alejado)
-                    </span>
-                    <span className="text-[9px] font-bold bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded text-slate-600 dark:text-slate-400">
-                      Cantidad de IEs
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                    El número dentro del círculo representa la <strong>cantidad de instituciones agrupadas</strong> en esa zona geográfica:
-                  </p>
-                  <div className="grid grid-cols-1 gap-1.5 text-[11px]">
-                    <div className="flex items-center justify-between p-2 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
-                      <div className="flex items-center gap-2.5">
-                        <span className="w-6 h-6 rounded-full bg-emerald-500/30 border-2 border-emerald-600 text-emerald-800 dark:text-emerald-300 font-black text-[10px] flex items-center justify-center shrink-0">
-                          4
-                        </span>
-                        <div>
-                          <span className="font-black text-emerald-900 dark:text-emerald-300 block">Verde (2 a 9 IEs)</span>
-                          <span className="text-[10px] text-emerald-700 dark:text-emerald-400">Baja densidad escolar (ej: micro-áreas rurales con 4 instituciones).</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center justify-between p-2 rounded-xl bg-amber-50/70 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/60">
-                      <div className="flex items-center gap-2.5">
-                        <span className="w-6 h-6 rounded-full bg-amber-500/30 border-2 border-amber-600 text-amber-800 dark:text-amber-300 font-black text-[10px] flex items-center justify-center shrink-0">
-                          27
-                        </span>
-                        <div>
-                          <span className="font-black text-amber-900 dark:text-amber-300 block">Amarillo / Ámbar (10 a 99 IEs)</span>
-                          <span className="text-[10px] text-amber-700 dark:text-amber-400">Densidad municipal (ej: Santa Ana 27, Guayaramerín 81).</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center justify-between p-2 rounded-xl bg-rose-50/70 dark:bg-rose-950/40 border border-rose-200/80 dark:border-rose-800/60">
-                      <div className="flex items-center gap-2.5">
-                        <span className="w-6 h-6 rounded-full bg-rose-500/30 border-2 border-rose-600 text-rose-800 dark:text-rose-300 font-black text-[10px] flex items-center justify-center shrink-0">
-                          119
-                        </span>
-                        <div>
-                          <span className="font-black text-rose-900 dark:text-rose-300 block">Naranja / Salmón (≥ 100 IEs)</span>
-                          <span className="text-[10px] text-rose-700 dark:text-rose-400">Alta concentración urbana (Trinidad 119, Cobija 115, Riberalta 137, La Paz 1.261).</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Bloque 2: Pines Individuales (Zoom Cercano) */}
-                <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-black uppercase text-indigo-900 dark:text-indigo-300 flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-rose-600" />
-                      2. Pines Individuales de Colegio (Al Acercarse)
-                    </span>
-                    <span className="text-[9px] font-bold bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded text-slate-600 dark:text-slate-400">
-                      Estado Docente
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                    Al hacer clic en un racimo o acercar el mapa (zoom), se desglosa en los <strong>pines de cada colegio</strong>. El color y número indican la condición del plantel:
-                  </p>
-                  <div className="space-y-1.5 text-[11px]">
-                    <div className="flex items-center gap-2.5 p-2 rounded-xl bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800/60">
-                      <span className="w-5 h-5 rounded-full bg-purple-600 text-white font-black text-[9px] flex items-center justify-center shadow-xs shrink-0">
-                        5
-                      </span>
-                      <div>
-                        <span className="font-black text-purple-900 dark:text-purple-300">Púrpura Baliza:</span>
-                        <span className="text-purple-700 dark:text-purple-400 ml-1">
-                          Hipercrítico (≥5 maestros sin pertinencia o ≥10 jubilaciones).
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-2.5 p-2 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60">
-                      <span className="w-5 h-5 rounded-full bg-rose-500 text-white font-black text-[9px] flex items-center justify-center shadow-xs shrink-0">
-                        2
-                      </span>
-                      <div>
-                        <span className="font-black text-rose-900 dark:text-rose-300">Rojo Carmesí:</span>
-                        <span className="text-rose-700 dark:text-rose-400 ml-1">
-                          Crítico (1 a 4 docentes fuera de especialidad formativa).
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-2.5 p-2 rounded-xl bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-800/60">
-                      <span className="w-5 h-5 rounded-full bg-orange-500 text-white font-black text-[9px] flex items-center justify-center shadow-xs shrink-0">
-                        pj
-                      </span>
-                      <div>
-                        <span className="font-black text-orange-900 dark:text-orange-300">Naranja / Ámbar:</span>
-                        <span className="text-orange-700 dark:text-orange-400 ml-1">
-                          Docentes en edad de prejubilación (2026–2031) o Rango SPC / SFM (&lt;50% en su especialidad).
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-2.5 p-2 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/60">
-                      <span className="w-5 h-5 rounded-full bg-blue-600 text-white font-black text-[9px] flex items-center justify-center shadow-xs shrink-0">
-                        A
-                      </span>
-                      <div>
-                        <span className="font-black text-blue-900 dark:text-blue-300">Azul Cobalto (A):</span>
-                        <span className="text-blue-700 dark:text-blue-400 ml-1">
-                          2. Flexibilización (50% a 74%, o docentes con formación inicial docente designados tras 1ª convocatoria desierta).
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-2.5 p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60">
-                      <span className="w-5 h-5 rounded-full bg-emerald-500 text-white font-black text-[10px] flex items-center justify-center shadow-xs shrink-0">
-                        ✓
-                      </span>
-                      <div>
-                        <span className="font-black text-emerald-900 dark:text-emerald-300">Verde con Icono de Bien (✓):</span>
-                        <span className="text-emerald-700 dark:text-emerald-400 ml-1">
-                          1. Pertinencia académica (≥75%). Formación inicial docente, PROFOCOM o profesionalización acorde al nivel y especialidad.
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-2.5 p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-700/60 ring-1 ring-amber-300/50">
-                      <span className="w-5 h-5 rounded-full bg-emerald-700 text-amber-300 font-black text-[11px] flex items-center justify-center shadow-xs shrink-0 border border-amber-300">
-                        ★
-                      </span>
-                      <div>
-                        <span className="font-black text-emerald-900 dark:text-emerald-300">Verde con Estrella Dorada (★):</span>
-                        <span className="text-emerald-700 dark:text-emerald-400 ml-1">
-                          Pertinencia Académica Plena (100%). La totalidad de maestros enseña en el nivel y especialidad requeridos.
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Bloque 3: Desglose Institucional */}
-                <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1 bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700/50">
-                  <span className="text-[10px] font-black uppercase text-slate-800 dark:text-slate-200 block">
-                    3. Desglose en Ficha Institucional (Clic en Pin)
-                  </span>
-                  <p className="text-[10px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                    Al tocar un pin se abre la ficha con el <strong>Código SIE</strong>, matrícula, total de docentes y desglose oficial (Pertinencia académica, Flexibilización, Designación excepcional y Otros profesionales) y retiros previstos.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
         {/* Indicador de Carga */}
         {loading && (
-          <div className="absolute inset-0 bg-white/80 backdrop-blur-xs z-40 flex flex-col items-center justify-center gap-3">
-            <div className="w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full animate-spin" />
-            <span className="text-xs font-bold text-slate-700">Cargando 16.204 Instituciones Educativas de Bolivia...</span>
+          <div className="absolute inset-0 bg-white/80 dark:bg-stone-950/80 backdrop-blur-xs z-40 flex flex-col items-center justify-center gap-3">
+            <div className="w-10 h-10 border-4 border-[#c9a751] border-t-transparent rounded-full animate-spin" />
+            <span className="text-xs font-medium text-slate-700 dark:text-stone-200">Cargando 16.204 Instituciones Educativas de Bolivia...</span>
           </div>
         )}
 
@@ -2090,14 +1898,14 @@ export default function MapaUeView() {
             <div className="p-4 bg-[#c9a751] text-stone-950 flex items-start justify-between">
               <div className="min-w-0 pr-2">
                 <div className="flex items-center gap-2">
-                  <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider bg-white text-stone-950">
+                  <span className="px-2 py-0.5 rounded-md text-[10px] font-medium uppercase tracking-wider bg-stone-950 text-[#f1d07c]">
                     SIE: {selectedUe.c}
                   </span>
-                  <span className="px-2 py-0.5 rounded-md text-[10px] font-medium uppercase bg-white/60 text-stone-950">
+                  <span className="px-2 py-0.5 rounded-md text-[10px] font-normal uppercase bg-stone-950/15 text-stone-950">
                     {selectedUe.dp || 'Fiscal'}
                   </span>
                 </div>
-                <h3 className="font-semibold text-sm text-stone-950 mt-1 truncate" title={selectedUe.u}>
+                <h3 className="font-medium text-sm text-stone-950 mt-1 truncate" title={selectedUe.u}>
                   {selectedUe.u}
                 </h3>
                 <span className="text-[11px] text-stone-900 font-normal block truncate">
@@ -2119,17 +1927,17 @@ export default function MapaUeView() {
               {/* Alerta si tiene docentes no pertinentes */}
               {selectedUe.np > 0 && (
                 <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 space-y-1.5">
-                  <div className="flex items-center gap-1.5 font-black text-xs">
+                  <div className="flex items-center gap-1.5 font-medium text-xs">
                     <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
                     <span>Población Objetivo Activa</span>
                   </div>
-                  <p className="text-[11px] text-rose-700">
-                    Esta UE cuenta con <strong>{selectedUe.np} docentes</strong> en servicio activo <strong>no prejubilados</strong> fuera de su especialidad de egreso.
+                  <p className="text-[11px] text-rose-700 font-normal">
+                    Esta UE cuenta con <span className="font-medium">{selectedUe.np} docentes</span> en servicio activo <span className="font-medium">no prejubilados</span> fuera de su especialidad de egreso.
                   </p>
                   {(selectedUe.nb + selectedUe.sin - selectedUe.np) > 0 && (
                     <div className="flex items-center gap-1.5 pt-0.5">
                       <div className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />
-                      <p className="text-[10px] text-amber-800 font-semibold">
+                      <p className="text-[10px] text-amber-800 font-normal">
                         + {selectedUe.nb + selectedUe.sin - selectedUe.np} prejubilado{selectedUe.nb + selectedUe.sin - selectedUe.np > 1 ? 's' : ''} fuera de especialidad (gestionados por vía de retiro)
                       </p>
                     </div>
@@ -2138,18 +1946,24 @@ export default function MapaUeView() {
               )}
 
               {/* Identidad Territorial, Lengua y Área de Trabajo */}
-              <div className="p-2.5 rounded-xl bg-[#faf5e8] border border-[#e5d4a4] space-y-1 text-[11px] text-slate-800">
+              <div className="p-2.5 rounded-xl bg-[#faf5e8] dark:bg-stone-800/80 border border-[#e5d4a4] dark:border-[#c9a751]/40 space-y-1 text-[11px] text-slate-800 dark:text-stone-200">
                 <div className="flex justify-between gap-2">
-                  <span className="text-slate-500 font-semibold">Identidad Territorial:</span>
-                  <span className="font-black text-[#0f2942] text-right">{selectedUe.id || 'Sin Registro'}</span>
+                  <span className="text-slate-500 dark:text-stone-400 font-medium">Identidad Territorial:</span>
+                  <span className="font-semibold text-stone-900 dark:text-[#f1d07c] text-right">{selectedUe.id || 'Sin Registro'}</span>
+                  <span className="text-slate-500 dark:text-stone-400 font-normal">Identidad Territorial:</span>
+                  <span className="font-medium text-stone-900 dark:text-[#f1d07c] text-right">{selectedUe.id || 'Sin Registro'}</span>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <span className="text-slate-500 font-semibold">Lengua Enseñanza:</span>
-                  <span className="font-bold text-right">{selectedUe.lg || 'Sin Registro'}</span>
+                  <span className="text-slate-500 dark:text-stone-400 font-medium">Lengua Enseñanza:</span>
+                  <span className="font-medium text-right">{selectedUe.lg || 'Sin Registro'}</span>
+                  <span className="text-slate-500 dark:text-stone-400 font-normal">Lengua Enseñanza:</span>
+                  <span className="font-normal text-right">{selectedUe.lg || 'Sin Registro'}</span>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <span className="text-slate-500 font-semibold">Área de Trabajo:</span>
-                  <span className="font-bold text-right">{selectedUe.at || 'Sin Registro'}</span>
+                  <span className="text-slate-500 dark:text-stone-400 font-medium">Área de Trabajo:</span>
+                  <span className="font-medium text-right">{selectedUe.at || 'Sin Registro'}</span>
+                  <span className="text-slate-500 dark:text-stone-400 font-normal">Área de Trabajo:</span>
+                  <span className="font-normal text-right">{selectedUe.at || 'Sin Registro'}</span>
                 </div>
               </div>
 
@@ -2165,37 +1979,37 @@ export default function MapaUeView() {
                   : selectedUe.pct;
 
                 return (
-                  <div className="bg-slate-50 rounded-xl p-3 border border-slate-200/80 space-y-2.5">
+                  <div className="bg-slate-50 dark:bg-stone-800/80 rounded-xl p-3 border border-slate-200/80 dark:border-stone-700 space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-slate-700">
+                      <span className="font-medium text-slate-700 dark:text-stone-200">
                         {onlyThreeYears ? `Pertinencia ≥3 Años (${totIe} doc.)` : `Diagnóstico de Pertinencia (${totIe} doc.)`}
                       </span>
-                      <span className="font-black text-sm text-emerald-700">{pctIe}% PA</span>
+                      <span className="font-semibold text-sm text-emerald-700 dark:text-emerald-400">{pctIe}% PA</span>
                     </div>
 
-                    <div className="w-full bg-slate-200 rounded-full h-2 overflow-hidden flex">
+                    <div className="w-full bg-slate-200 dark:bg-stone-700 rounded-full h-2 overflow-hidden flex">
                       <div style={{ width: `${totIe > 0 ? (paIe / totIe) * 100 : 0}%` }} className="bg-emerald-600 h-full" title="PA · 1. Pertinencia académica" />
                       <div style={{ width: `${totIe > 0 ? (fIe / totIe) * 100 : 0}%` }} className="bg-blue-600 h-full" title="F · 2. Flexibilización" />
                       <div style={{ width: `${totIe > 0 ? (deIe / totIe) * 100 : 0}%` }} className="bg-amber-600 h-full" title="DE · 3. Designación excepcional" />
                       <div style={{ width: `${totIe > 0 ? (dopIe / totIe) * 100 : 0}%` }} className="bg-slate-500 h-full" title="DOP · 4. Designación excepcional de otros profesionales" />
                     </div>
 
-                    <div className="grid grid-cols-4 gap-1 text-[10px] text-center font-bold pt-1">
-                      <div className="bg-white p-1 rounded-md border border-slate-200" title="PA · 1. Pertinencia académica">
-                        <span className="text-emerald-700 block font-black">{paIe}</span>
-                        <span className="text-slate-500 text-[9px] leading-tight block">PA</span>
+                    <div className="grid grid-cols-4 gap-1 text-[10px] text-center font-medium pt-1">
+                      <div className="bg-white dark:bg-stone-900 p-1 rounded-md border border-slate-200 dark:border-stone-700" title="PA · 1. Pertinencia académica">
+                        <span className="text-emerald-700 dark:text-emerald-400 block font-semibold">{paIe}</span>
+                        <span className="text-slate-500 dark:text-stone-400 text-[9px] leading-tight block">PA</span>
                       </div>
-                      <div className="bg-white p-1 rounded-md border border-slate-200" title="F · 2. Flexibilización">
-                        <span className="text-blue-700 block font-black">{fIe}</span>
-                        <span className="text-slate-500 text-[9px] leading-tight block">F</span>
+                      <div className="bg-white dark:bg-stone-900 p-1 rounded-md border border-slate-200 dark:border-stone-700" title="F · 2. Flexibilización">
+                        <span className="text-blue-700 dark:text-blue-400 block font-semibold">{fIe}</span>
+                        <span className="text-slate-500 dark:text-stone-400 text-[9px] leading-tight block">F</span>
                       </div>
-                      <div className="bg-white p-1 rounded-md border border-slate-200" title="DE · 3. Designación excepcional">
-                        <span className="text-amber-700 block font-black">{deIe}</span>
-                        <span className="text-slate-500 text-[9px] leading-tight block">DE</span>
+                      <div className="bg-white dark:bg-stone-900 p-1 rounded-md border border-slate-200 dark:border-stone-700" title="DE · 3. Designación excepcional">
+                        <span className="text-amber-700 dark:text-amber-400 block font-semibold">{deIe}</span>
+                        <span className="text-slate-500 dark:text-stone-400 text-[9px] leading-tight block">DE</span>
                       </div>
-                      <div className="bg-white p-1 rounded-md border border-slate-200" title="DOP · 4. Designación excepcional de otros profesionales">
-                        <span className="text-slate-700 block font-black">{dopIe}</span>
-                        <span className="text-slate-500 text-[9px] leading-tight block">DOP</span>
+                      <div className="bg-white dark:bg-stone-900 p-1 rounded-md border border-slate-200 dark:border-stone-700" title="DOP · 4. Designación excepcional de otros profesionales">
+                        <span className="text-slate-700 dark:text-stone-200 block font-semibold">{dopIe}</span>
+                        <span className="text-slate-500 dark:text-stone-400 text-[9px] leading-tight block">DOP</span>
                       </div>
                     </div>
                   </div>
@@ -2208,50 +2022,50 @@ export default function MapaUeView() {
                   Metadatos del Establecimiento
                 </span>
 
-                <div className="space-y-1.5 text-xs text-slate-700 font-medium">
+                <div className="space-y-1.5 text-xs text-slate-700 dark:text-stone-300 font-normal">
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Subsistema:</span>
-                    <span className="font-bold text-slate-800">{selectedUe.s}</span>
+                    <span className="text-slate-400 dark:text-stone-400">Subsistema:</span>
+                    <span className="font-medium text-slate-800 dark:text-stone-100">{selectedUe.s}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Nivel Autorizado:</span>
-                    <span className="font-bold text-slate-800 text-right truncate max-w-[180px]" title={selectedUe.n}>
+                    <span className="text-slate-400 dark:text-stone-400">Nivel Autorizado:</span>
+                    <span className="font-medium text-slate-800 dark:text-stone-100 text-right truncate max-w-[180px]" title={selectedUe.n}>
                       {selectedUe.n || 'No registrado'}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Turno:</span>
-                    <span className="font-bold text-slate-800">{selectedUe.t || 'Mañana'}</span>
+                    <span className="text-slate-400 dark:text-stone-400">Turno:</span>
+                    <span className="font-medium text-slate-800 dark:text-stone-100">{selectedUe.t || 'Mañana'}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Estudiantes:</span>
-                    <span className="font-bold text-slate-800">{selectedUe.est.toLocaleString('es-BO')}</span>
+                    <span className="text-slate-400 dark:text-stone-400">Estudiantes:</span>
+                    <span className="font-medium text-slate-800 dark:text-stone-100">{selectedUe.est.toLocaleString('es-BO')}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Total Docentes:</span>
-                    <span className="font-bold text-slate-800">{selectedUe.tot} maestros</span>
+                    <span className="text-slate-400 dark:text-stone-400">Total Docentes:</span>
+                    <span className="font-medium text-slate-800 dark:text-stone-100">{selectedUe.tot} maestros</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">≥3 Años en el Cargo:</span>
-                    <span className="font-bold text-indigo-700">{selectedUe.t3 || 0} docentes</span>
+                    <span className="text-slate-400 dark:text-stone-400">≥3 Años en el Cargo:</span>
+                    <span className="font-medium text-indigo-700 dark:text-indigo-400">{selectedUe.t3 || 0} docentes</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Prejubilados (Col. PreJubilacion):</span>
-                    <span className="font-bold text-amber-700">{selectedUe.pj}</span>
+                    <span className="text-slate-400 dark:text-stone-400">Prejubilados (Col. PreJubilacion):</span>
+                    <span className="font-medium text-amber-700 dark:text-amber-400">{selectedUe.pj}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Jubilación (Col. Jubilacion):</span>
-                    <span className="font-bold text-purple-700">{selectedUe.jub || 0}</span>
+                    <span className="text-slate-400 dark:text-stone-400">Jubilación (Col. Jubilacion):</span>
+                    <span className="font-medium text-purple-700 dark:text-purple-400">{selectedUe.jub || 0}</span>
                   </div>
                 </div>
               </div>
 
               {/* Dirección y Coordenadas */}
-              <div className="space-y-1.5 border-t border-slate-100 pt-3">
-                <span className="text-[10px] font-black uppercase text-slate-400 tracking-wider block">
+              <div className="space-y-1.5 border-t border-slate-100 dark:border-stone-800 pt-3">
+                <span className="text-[10px] font-semibold uppercase text-slate-400 dark:text-stone-400 tracking-wider block">
                   Ubicación Geográfica
                 </span>
-                <p className="text-xs text-slate-600 bg-slate-50 p-2 rounded-lg border border-slate-200">
+                <p className="text-xs text-slate-600 dark:text-stone-300 bg-slate-50 dark:bg-stone-800/80 p-2 rounded-lg border border-slate-200 dark:border-stone-700">
                   {selectedUe.dir || 'Sin dirección registrada'}
                 </p>
                 <div className="flex items-center justify-between text-[11px] text-slate-500 font-mono pt-1">
@@ -2274,6 +2088,207 @@ export default function MapaUeView() {
           </div>
         )}
       </div>
+
+      {/* ── Modal Flotante: Guía y Detalle de Colores, Números y Racimos ───────── */}
+      {isLegendOpen && (
+        <div
+          className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-8 bg-stone-950/55 backdrop-blur-[2px] animate-in fade-in duration-150"
+          onClick={() => setIsLegendOpen(false)}
+        >
+          <div
+            className="w-full max-w-[780px] max-h-[85dvh] flex flex-col overflow-hidden bg-white/98 dark:bg-stone-900/98 backdrop-blur-md rounded-2xl shadow-2xl border border-[#c9a751] animate-in zoom-in-95 fade-in duration-200"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Cabecera */}
+            <div className="flex items-center justify-between px-4 py-3 bg-[#c9a751] text-stone-950 shrink-0">
+              <div className="flex items-center gap-2">
+                <div className="p-1.5 bg-stone-950/15 rounded-lg text-stone-950">
+                  <HelpCircle className="w-4 h-4" />
+                </div>
+                <div>
+                  <h3 className="text-xs font-semibold text-stone-950 uppercase tracking-wider">
+                    Guía de Colores y Números del Mapa
+                  </h3>
+                  <p className="text-[10px] text-stone-900 font-normal">
+                    Interpretación de racimos (clusters) y pines individuales de IEs
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsLegendOpen(false)}
+                className="p-1.5 rounded-lg hover:bg-black/10 text-stone-950 transition-colors cursor-pointer"
+                aria-label="Cerrar guía de detalle"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-4 space-y-3.5 overflow-y-auto flex-1">
+
+              {/* Bloque 1: Racimos Geográficos (Zoom Alejado) */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-semibold uppercase text-stone-900 dark:text-[#c9a751] flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-[#c9a751]" />
+                    1. Racimos de Instituciones Educativas (Zoom Alejado)
+                  </span>
+                  <span className="text-[9px] font-bold bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded text-slate-600 dark:text-slate-400">
+                    Cantidad de IEs
+                  </span>
+                </div>
+                <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed text-justify">
+                  El número dentro del círculo representa la <strong>cantidad de instituciones agrupadas</strong> en esa zona geográfica:
+                </p>
+                <div className="grid grid-cols-1 gap-1.5 text-[11px]">
+                  <div className="flex items-center justify-between p-2 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
+                    <div className="flex items-center gap-2.5">
+                      <span className="w-6 h-6 rounded-full bg-emerald-500/30 border-2 border-emerald-600 text-emerald-800 dark:text-emerald-300 font-black text-[10px] flex items-center justify-center shrink-0">
+                        4
+                      </span>
+                      <div>
+                        <span className="font-black text-emerald-900 dark:text-emerald-300 block">Verde (2 a 9 IEs)</span>
+                        <span className="text-[10px] text-emerald-700 dark:text-emerald-400">Baja densidad escolar (ej: micro-áreas rurales con 4 instituciones).</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between p-2 rounded-xl bg-amber-50/70 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/60">
+                    <div className="flex items-center gap-2.5">
+                      <span className="w-6 h-6 rounded-full bg-amber-500/30 border-2 border-amber-600 text-amber-800 dark:text-amber-300 font-black text-[10px] flex items-center justify-center shrink-0">
+                        27
+                      </span>
+                      <div>
+                        <span className="font-black text-amber-900 dark:text-amber-300 block">Amarillo / Ámbar (10 a 99 IEs)</span>
+                        <span className="text-[10px] text-amber-700 dark:text-amber-400">Densidad municipal (ej: Santa Ana 27, Guayaramerín 81).</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between p-2 rounded-xl bg-rose-50/70 dark:bg-rose-950/40 border border-rose-200/80 dark:border-rose-800/60">
+                    <div className="flex items-center gap-2.5">
+                      <span className="w-6 h-6 rounded-full bg-rose-500/30 border-2 border-rose-600 text-rose-800 dark:text-rose-300 font-black text-[10px] flex items-center justify-center shrink-0">
+                        119
+                      </span>
+                      <div>
+                        <span className="font-black text-rose-900 dark:text-rose-300 block">Naranja / Salmón (≥ 100 IEs)</span>
+                        <span className="text-[10px] text-rose-700 dark:text-rose-400">Alta concentración urbana (Trinidad 119, Cobija 115, Riberalta 137, La Paz 1.261).</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Bloque 2: Pines Individuales (Zoom Cercano) */}
+              <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-semibold uppercase text-stone-900 dark:text-[#c9a751] flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-rose-600" />
+                    2. Pines Individuales de Colegio (Al Acercarse)
+                  </span>
+                  <span className="text-[9px] font-bold bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded text-slate-600 dark:text-slate-400">
+                    Estado Docente
+                  </span>
+                </div>
+                <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed text-justify">
+                  Al hacer clic en un racimo o acercar el mapa (zoom), se desglosa en los <strong>pines de cada colegio</strong>. El color y número indican la condición del plantel:
+                </p>
+                <div className="space-y-1.5 text-[11px]">
+                  <div className="flex items-center gap-2.5 p-2 rounded-xl bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800/60">
+                    <span className="w-5 h-5 rounded-full bg-purple-600 text-white font-black text-[9px] flex items-center justify-center shadow-xs shrink-0">
+                      5
+                    </span>
+                    <div>
+                      <span className="font-black text-purple-900 dark:text-purple-300">Púrpura Baliza:</span>
+                      <span className="text-purple-700 dark:text-purple-400 ml-1">
+                        Hipercrítico (≥5 maestros sin pertinencia o ≥10 jubilaciones).
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2.5 p-2 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60">
+                    <span className="w-5 h-5 rounded-full bg-rose-500 text-white font-black text-[9px] flex items-center justify-center shadow-xs shrink-0">
+                      2
+                    </span>
+                    <div>
+                      <span className="font-black text-rose-900 dark:text-rose-300">Rojo Carmesí:</span>
+                      <span className="text-rose-700 dark:text-rose-400 ml-1">
+                        Crítico (1 a 4 docentes fuera de especialidad formativa).
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2.5 p-2 rounded-xl bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-800/60">
+                    <span className="w-5 h-5 rounded-full bg-orange-500 text-white font-black text-[9px] flex items-center justify-center shadow-xs shrink-0">
+                      pj
+                    </span>
+                    <div>
+                      <span className="font-black text-orange-900 dark:text-orange-300">Naranja / Ámbar:</span>
+                      <span className="text-orange-700 dark:text-orange-400 ml-1">
+                        Docentes en edad de prejubilación (2026–2031) o Rango SPC / SFM (&lt;50% en su especialidad).
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2.5 p-2 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/60">
+                    <span className="w-5 h-5 rounded-full bg-blue-600 text-white font-black text-[9px] flex items-center justify-center shadow-xs shrink-0">
+                      A
+                    </span>
+                    <div>
+                      <span className="font-black text-blue-900 dark:text-blue-300">Azul Cobalto (A):</span>
+                      <span className="text-blue-700 dark:text-blue-400 ml-1">
+                        2. Flexibilización (50% a 74%, o docentes con formación inicial docente designados tras 1ª convocatoria desierta).
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2.5 p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60">
+                    <span className="w-5 h-5 rounded-full bg-emerald-500 text-white font-black text-[10px] flex items-center justify-center shadow-xs shrink-0">
+                      ✓
+                    </span>
+                    <div>
+                      <span className="font-black text-emerald-900 dark:text-emerald-300">Verde con Icono de Bien (✓):</span>
+                      <span className="text-emerald-700 dark:text-emerald-400 ml-1">
+                        1. Pertinencia académica (≥75%). Formación inicial docente, PROFOCOM o profesionalización acorde al nivel y especialidad.
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2.5 p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-700/60 ring-1 ring-amber-300/50">
+                    <span className="w-5 h-5 rounded-full bg-emerald-700 text-amber-300 font-black text-[11px] flex items-center justify-center shadow-xs shrink-0 border border-amber-300">
+                      ★
+                    </span>
+                    <div>
+                      <span className="font-black text-emerald-900 dark:text-emerald-300">Verde con Estrella Dorada (★):</span>
+                      <span className="text-emerald-700 dark:text-emerald-400 ml-1">
+                        Pertinencia Académica Plena (100%). La totalidad de maestros enseña en el nivel y especialidad requeridos.
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Bloque 3: Desglose Institucional */}
+              <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1 bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700/50">
+                <span className="text-[10px] font-black uppercase text-slate-800 dark:text-slate-200 block">
+                  3. Desglose en Ficha Institucional (Clic en Pin)
+                </span>
+                <p className="text-[10px] text-slate-600 dark:text-slate-300 leading-relaxed text-justify">
+                  Al tocar un pin se abre la ficha con el <strong>Código SIE</strong>, matrícula, total de docentes y desglose oficial (Pertinencia académica, Flexibilización, Designación excepcional y Otros profesionales) y retiros previstos.
+                </p>
+              </div>
+
+              {/* Bloque 4: Criterios Normativos PA / F / DE / DOP */}
+              <div className="space-y-1.5">
+                <span className="text-[10px] font-semibold uppercase text-stone-800 dark:text-[#c9a751] block">
+                  4. Criterios Oficiales de Categorización (PA · F · DE · DOP)
+                </span>
+                <PertinenciaCriteriosTable compact />
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
