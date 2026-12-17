@@ -386,13 +386,13 @@ export default function ReportesEstadisticosView() {
       'Categoría',
       'Subcategoría',
       'Total Registros',
-      'Alta Pertinencia (PA)',
+      'Pertinencia académica (PA)',
       '% PA',
-      'Media Pertinencia (F)',
+      'Flexibilización (F)',
       '% F',
-      'Baja Pertinencia (DE)',
+      'Designación excepcional (DE)',
       '% DE',
-      'Sin Pertinencia (DOP)',
+      'Otros profesionales (DOP)',
       '% DOP',
       'Prejubilación',
       'Jubilación (>=60 años)',
@@ -584,7 +584,7 @@ export default function ReportesEstadisticosView() {
 
         <div className="bg-white dark:bg-stone-900 border border-[#c9a751]/45 border-t-2 border-t-emerald-600 rounded-2xl p-3.5 shadow-2xs">
           <div className="flex items-center justify-between text-[11px] font-normal text-emerald-700 dark:text-emerald-400">
-            <span>Alta Pertinencia (PA)</span>
+            <span>Pertinencia académica (PA)</span>
             <CheckCircle2 className="w-3.5 h-3.5" />
           </div>
           <div className="text-xl font-semibold text-emerald-700 dark:text-emerald-300 mt-0.5 tabular-nums">
@@ -594,7 +594,7 @@ export default function ReportesEstadisticosView() {
         </div>
 
         <div className="bg-white dark:bg-stone-900 border border-[#c9a751]/45 border-t-2 border-t-sky-600 rounded-2xl p-3.5 shadow-2xs">
-          <div className="text-[11px] font-normal text-sky-700 dark:text-sky-400">Media / Flexibilización (F)</div>
+          <div className="text-[11px] font-normal text-sky-700 dark:text-sky-400">Flexibilización (F)</div>
           <div className="text-xl font-semibold text-sky-700 dark:text-sky-300 mt-0.5 tabular-nums">
             {kpis.f.toLocaleString('es-BO')}
           </div>
@@ -602,7 +602,7 @@ export default function ReportesEstadisticosView() {
         </div>
 
         <div className="bg-white dark:bg-stone-900 border border-[#c9a751]/45 border-t-2 border-t-amber-500 rounded-2xl p-3.5 shadow-2xs">
-          <div className="text-[11px] font-normal text-amber-700 dark:text-amber-400">Baja Pertinencia (DE)</div>
+          <div className="text-[11px] font-normal text-amber-700 dark:text-amber-400">Designación excepcional (DE)</div>
           <div className="text-xl font-semibold text-amber-700 dark:text-amber-300 mt-0.5 tabular-nums">
             {kpis.de.toLocaleString('es-BO')}
           </div>
@@ -610,7 +610,7 @@ export default function ReportesEstadisticosView() {
         </div>
 
         <div className="bg-white dark:bg-stone-900 border border-[#c9a751]/45 border-t-2 border-t-rose-600 rounded-2xl p-3.5 shadow-2xs">
-          <div className="text-[11px] font-normal text-rose-700 dark:text-rose-400">Sin Pertinencia (DOP)</div>
+          <div className="text-[11px] font-normal text-rose-700 dark:text-rose-400">Otros profesionales (DOP)</div>
           <div className="text-xl font-semibold text-rose-700 dark:text-rose-300 mt-0.5 tabular-nums">
             {kpis.dop.toLocaleString('es-BO')}
           </div>
@@ -672,7 +672,7 @@ export default function ReportesEstadisticosView() {
                 </th>
                 <th className="py-3 px-3 text-right">
                   <button type="button" onClick={() => handleSort('pa')} className="inline-flex items-center gap-1 cursor-pointer hover:opacity-75">
-                    <span>Alta (PA)</span>
+                    <span>Pertinencia Acad. (PA)</span>
                     <ArrowUpDown className="w-3 h-3" />
                   </button>
                 </th>
@@ -684,19 +684,19 @@ export default function ReportesEstadisticosView() {
                 </th>
                 <th className="py-3 px-3 text-right">
                   <button type="button" onClick={() => handleSort('f')} className="inline-flex items-center gap-1 cursor-pointer hover:opacity-75">
-                    <span>Media (F)</span>
+                    <span>Flexibilización (F)</span>
                     <ArrowUpDown className="w-3 h-3" />
                   </button>
                 </th>
                 <th className="py-3 px-3 text-right">
                   <button type="button" onClick={() => handleSort('de')} className="inline-flex items-center gap-1 cursor-pointer hover:opacity-75">
-                    <span>Baja (DE)</span>
+                    <span>Desig. Excep. (DE)</span>
                     <ArrowUpDown className="w-3 h-3" />
                   </button>
                 </th>
                 <th className="py-3 px-3 text-right">
                   <button type="button" onClick={() => handleSort('dop')} className="inline-flex items-center gap-1 cursor-pointer hover:opacity-75">
-                    <span>Sin Pert. (DOP)</span>
+                    <span>Otros Prof. (DOP)</span>
                     <ArrowUpDown className="w-3 h-3" />
                   </button>
                 </th>
@@ -738,10 +738,10 @@ export default function ReportesEstadisticosView() {
                     <td className="py-2.5 px-3 text-right">
                       <span
                         className={`inline-block px-2 py-0.5 rounded-full text-[11px] font-medium ${paPct >= 75
-                            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300'
-                            : paPct >= 50
-                              ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300'
-                              : 'bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300'
+                          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300'
+                          : paPct >= 50
+                            ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300'
+                            : 'bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300'
                           }`}
                       >
                         {pct(row.pa, row.tot)}
@@ -838,7 +838,7 @@ export default function ReportesEstadisticosView() {
               Criterios de Clasificación de Pertinencia (Códigos 1 al 4)
             </h2>
             <p className="text-[11px] text-stone-500 dark:text-stone-400">
-              Significado de Alta (PA), % PA, Media (F), Baja (DE) y Sin Pertinencia (DOP)
+              Categorías oficiales: Pertinencia académica (PA), Flexibilización (F), Designación excepcional (DE) y Designación excepcional de otros profesionales (DOP)
             </p>
           </div>
         </div>

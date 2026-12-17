@@ -7,7 +7,6 @@ export interface PertinenciaCriterioItem {
   sigla: string;
   categoria: string;
   criterio: string;
-  equivalencia: string;
   badgeClass: string;
   dotClass: string;
 }
@@ -19,7 +18,6 @@ export const PERTINENCIA_CRITERIOS: PertinenciaCriterioItem[] = [
     categoria: 'Pertinencia académica',
     criterio:
       'La formación acreditada de la maestra o el maestro corresponde al nivel y a la especialidad requeridos para el cargo. Se consideran maestras y maestros cuya formación se acredita mediante títulos de formación inicial docente, formación complementaria (PROFOCOM) o programas de profesionalización desarrollados por el Ministerio de Educación.',
-    equivalencia: 'Alta pertinencia',
     badgeClass: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300',
     dotClass: 'bg-emerald-600',
   },
@@ -29,7 +27,6 @@ export const PERTINENCIA_CRITERIOS: PertinenciaCriterioItem[] = [
     categoria: 'Flexibilización',
     criterio:
       'La formación acreditada de la maestra o el maestro no corresponde al nivel o a la especialidad requeridos para el cargo. Se consideran maestras y maestros con formación inicial docente, cuya designación se realiza de manera excepcional tras declararse desierta la primera convocatoria, conforme al orden de prioridad establecido.',
-    equivalencia: 'Media pertinencia',
     badgeClass: 'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-300',
     dotClass: 'bg-sky-600',
   },
@@ -39,7 +36,6 @@ export const PERTINENCIA_CRITERIOS: PertinenciaCriterioItem[] = [
     categoria: 'Designación excepcional',
     criterio:
       'La formación acreditada de la maestra o el maestro no corresponde a la especialidad requerida para el cargo, pero se complementa con estudios vinculados a dicha especialidad. Se consideran maestras y maestros titulados o egresados de las Escuelas Superiores de Formación de Maestros que acreditan formación complementaria de técnico superior, licenciatura o posgrado, cuya designación se realiza de manera excepcional ante la inexistencia de postulantes con la pertinencia requerida.',
-    equivalencia: 'Sin pertenencia al cargo (Baja pertinencia)',
     badgeClass: 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300',
     dotClass: 'bg-amber-500',
   },
@@ -49,7 +45,6 @@ export const PERTINENCIA_CRITERIOS: PertinenciaCriterioItem[] = [
     categoria: 'Designación excepcional de otros profesionales',
     criterio:
       'La formación acreditada de la o el profesional corresponde a la especialidad técnica requerida para el cargo, aunque no cuenta con formación inicial docente. Se consideran profesionales con formación mínima de Técnico Medio y dos años de experiencia laboral certificada en la especialidad requerida, cuya designación se realiza de manera excepcional en la tercera convocatoria, previo informe distrital y tras declararse desiertas dos convocatorias consecutivas.',
-    equivalencia: 'Sin pertinencia (Otros profesionales)',
     badgeClass: 'bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300',
     dotClass: 'bg-rose-600',
   },
